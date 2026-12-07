@@ -1494,12 +1494,13 @@ html[data-theme="dark"] {
     color: var(--global-text-color);
   }
 
-  // Logos are raster images on white, so show each one on a light chip; dark logos stay legible
+  // Logos are raster images on white, so show each one on a light chip; dark logos stay legible.
+  // The chip is a box-shadow, not padding, so logos keep exactly their light-mode size.
   .logo-tile img,
   img.logo-chip {
     background-color: #f2f2f2;
-    border-radius: 8px;
-    padding: 6px 10px;
+    border-radius: 6px;
+    box-shadow: 0 0 0 4px #f2f2f2;
   }
 
   // Soften the glare of white-background figures, screenshots, and photos
