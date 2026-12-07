@@ -1482,3 +1482,31 @@ figure.cover {
   border-bottom: 2px solid var(--global-theme-color);
   padding-bottom: 0.25rem;
 }
+
+// About page experience timeline (light mode keeps the original soft grey text)
+.timeline-text {
+  color: #333333;
+}
+
+// Dark mode: keep white-background images from showing up as glowing white boxes
+html[data-theme="dark"] {
+  .timeline-text {
+    color: var(--global-text-color);
+  }
+
+  // Logos are raster images on white, so show each one on a light chip; dark logos stay legible
+  .logo-tile img,
+  img.logo-chip {
+    background-color: #f2f2f2;
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+
+  // Soften the glare of white-background figures, screenshots, and photos
+  .projects .card img,
+  .news-images-gallery img,
+  .publications .preview,
+  #modalImage {
+    filter: brightness(0.88);
+  }
+}
