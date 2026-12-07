@@ -1488,19 +1488,17 @@ figure.cover {
   color: #333333;
 }
 
+// About page logos are transparent PNGs; each has a light-on-dark twin (*-dark.png) for dark mode.
+// !important beats the inline display style on the desktop logos.
+html:not([data-theme="dark"]) .logo-dark,
+html[data-theme="dark"] .logo-light {
+  display: none !important;
+}
+
 // Dark mode: keep white-background images from showing up as glowing white boxes
 html[data-theme="dark"] {
   .timeline-text {
     color: var(--global-text-color);
-  }
-
-  // Logos are raster images on white, so show each one on a light chip; dark logos stay legible.
-  // The chip is a box-shadow, not padding, so logos keep exactly their light-mode size.
-  .logo-tile img,
-  img.logo-chip {
-    background-color: #f2f2f2;
-    border-radius: 6px;
-    box-shadow: 0 0 0 4px #f2f2f2;
   }
 
   // Soften the glare of white-background figures, screenshots, and photos
